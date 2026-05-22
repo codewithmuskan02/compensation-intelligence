@@ -54,12 +54,13 @@ function SalariesContent() {
         const allRes = await fetch("/api/salaries");
         const allData = await allRes.json();
         if (allData.success) {
-          const uniqueCompanies = [
-            ...new Set(allData.data.map((s: SalaryRow) => s.company_display)),
-          ].sort() as string[];
-          const uniqueRoles = [
-            ...new Set(allData.data.map((s: SalaryRow) => s.role)),
-          ].sort() as string[];
+          const allSalaries = allData.data as SalaryRow[];
+          const uniqueCompanies = Array.from(
+            new Set(allSalaries.map((s) => s.company_display))
+          ).sort();
+          const uniqueRoles = Array.from(
+            new Set(allSalaries.map((s) => s.role))
+          ).sort();
           setCompanies(uniqueCompanies);
           setRoles(uniqueRoles);
         }
